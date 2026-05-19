@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freeze All The GPUs · Get a Slushie on 7/11</title>
+<meta name="description" content="Freeze All The GPUs. Join us July 11th in San Francisco — free slushies for everyone who shows up with a sign.">
+<meta property="og:title" content="Freeze All The GPUs · 7/11 in San Francisco">
+<meta property="og:description" content="Free slushies for everyone who shows up with a sign. Freeze All The GPUs. July 11th — Downtown San Francisco.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freeze-ai.help">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Google tag (gtag.js) — TODO: replace G-XXXXXXXXX with the real freeze-ai.help tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXX');
+</script>
+
+<style>
+  :root {
+    --navy: #0a1f44;
+    --ink: #0d1b3d;
+    --ice-deep: #0b3d91;
+    --ice: #1e88e5;
+    --ice-bright: #4fc3f7;
+    --ice-glow: #00d4ff;
+    --frost: #e3f2fd;
+    --sky: #b3e0ff;
+    --sky-soft: #d6ecff;
+    --white: #ffffff;
+    --slush-red: #e53935;
+    --slush-red-deep: #b71c1c;
+    --slush-glow: #ff5252;
+    --slush-cherry: #ff1744;
+    --slush-blue: #2962ff;
+    --slush-blue-bright: #448aff;
+    --gold: #ffb74d;
+    --gold-bright: #ffa726;
+    --gray: #5b6b85;
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Libre Baskerville', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  ::selection {
+    background: var(--ice);
+    color: var(--white);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: linear-gradient(180deg, #e8f5ff 0%, #d0eaff 100%);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ---- FROST OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  /* ---- FALLING SNOWFLAKES ---- */
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .snow span {
+    position: absolute;
+    top: -10vh;
+    color: var(--white);
+    user-select: none;
+    text-shadow: 0 0 6px rgba(79, 195, 247, 0.7);
+    animation: snowfall linear infinite;
+  }
+
+  @keyframes snowfall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 1.5rem 6rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 90%, rgba(255,255,255,0.55), transparent 65%),
+      linear-gradient(180deg, #6ec6ff 0%, #2196f3 60%, #0d47a1 100%);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  /* Icy peaks at the bottom of hero */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(232,245,255,0.95));
+    clip-path: polygon(
+      0% 100%, 0% 60%,
+      6% 35%, 12% 60%, 18% 25%, 24% 55%, 30% 40%,
+      36% 20%, 42% 50%, 48% 30%, 54% 55%, 60% 35%,
+      66% 50%, 72% 25%, 78% 55%, 84% 40%, 90% 60%, 96% 30%, 100% 55%,
+      100% 100%);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    padding: 0.45rem 1.1rem;
+    background: rgba(255, 23, 68, 0.18);
+    border: 1px solid rgba(255, 82, 82, 0.55);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeUp 0.8s ease both, pulseProtest 2.4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    box-shadow: 0 0 24px rgba(255, 23, 68, 0.25);
+  }
+
+  .hero-eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff1744;
+    box-shadow: 0 0 8px rgba(255, 23, 68, 0.9);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+
+  @keyframes pulseProtest {
+    0%, 100% { box-shadow: 0 0 24px rgba(255, 23, 68, 0.25); }
+    50%      { box-shadow: 0 0 32px rgba(255, 23, 68, 0.5); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 13vw, 10rem);
+    line-height: 0.88;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    text-shadow:
+      0 0 30px rgba(79, 195, 247, 0.7),
+      0 4px 16px rgba(10, 31, 68, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.4);
+    animation: fadeUp 0.8s 0.1s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title .freeze {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffffff 0%, #b3e0ff 60%, #81d4fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 24px rgba(0, 212, 255, 0.65));
+  }
+
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 3.2vw, 2.2rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-top: 1.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    animation: fadeUp 0.8s 0.15s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tagline .kill {
+    color: #ff1744;
+    background: linear-gradient(180deg, #ff5252 0%, #ff1744 60%, #d50000 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255, 23, 68, 0.6));
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-title-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .icicles {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -22px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .icicles svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(13, 71, 161, 0.25));
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+    max-width: 640px;
+    margin: 2.2rem auto 0;
+    line-height: 1.55;
+    color: var(--frost);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-subtitle .slushie {
+    background: linear-gradient(90deg, #ff7043, #ffb74d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+
+  /* ---- HERO SLUSHIES (CSS illustration) ---- */
+  .hero-slushies {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2rem;
+    margin: 3rem auto 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .slushie {
+    width: 110px;
+    height: 150px;
+    position: relative;
+    filter: drop-shadow(0 12px 24px rgba(13, 71, 161, 0.4));
+  }
+
+  .slushie .cup {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 110px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0.2) 30%,
+      rgba(255,255,255,0.15) 70%,
+      rgba(255,255,255,0.35) 100%);
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 6px 6px 12px 12px;
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0% 100%);
+    backdrop-filter: blur(4px);
+  }
+
+  .slushie .ice {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84px;
+    height: 76px;
+    border-radius: 4px 4px 8px 8px;
+    clip-path: polygon(
+      0 10%, 8% 0, 22% 8%, 36% 0, 50% 8%, 64% 0, 78% 8%, 92% 0, 100% 10%,
+      100% 100%, 0 100%);
+  }
+
+  .slushie--red .ice {
+    background: linear-gradient(180deg, #ff5252 0%, #d32f2f 60%, #b71c1c 100%);
+    box-shadow: inset 0 6px 12px rgba(255,255,255,0.35), inset 0 -6px 12px rgba(0,0,0,0.2);
+  }
+
+  .slushie--blue .ice {
+    background: linear-gradient(180deg, #448aff 0%, #1565c0 60%, #0d47a1 100%);
+    box-shadow: inset 0 6px 12px rgba(255,255,255,0.4), inset 0 -6px 12px rgba(0,0,0,0.2);
+  }
+
+  /* sparkle texture on the slush */
+  .slushie .ice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 1.5px, transparent 2px),
+      radial-gradient(circle at 70% 50%, rgba(255,255,255,0.4) 1.5px, transparent 2px),
+      radial-gradient(circle at 40% 70%, rgba(255,255,255,0.5) 1.5px, transparent 2px),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.35) 1.5px, transparent 2px),
+      radial-gradient(circle at 30% 85%, rgba(255,255,255,0.4) 1.5px, transparent 2px);
+  }
+
+  .slushie .straw {
+    position: absolute;
+    bottom: 70px;
+    width: 10px;
+    height: 80px;
+    border-radius: 2px;
+    transform-origin: bottom center;
+    box-shadow: inset -3px 0 0 rgba(0,0,0,0.18), inset 3px 0 0 rgba(255,255,255,0.35);
+  }
+
+  .slushie--red .straw {
+    left: calc(50% - 18px);
+    background: linear-gradient(90deg, #fff 0%, #fff 50%, #ff5252 50%, #ff5252 100%);
+    background-size: 10px 18px;
+    background-repeat: repeat-y;
+    transform: rotate(-8deg);
+  }
+
+  .slushie--blue .straw {
+    left: calc(50% + 8px);
+    background: linear-gradient(90deg, #fff 0%, #fff 50%, #448aff 50%, #448aff 100%);
+    background-size: 10px 18px;
+    background-repeat: repeat-y;
+    transform: rotate(8deg);
+  }
+
+  .slushie .cherry {
+    position: absolute;
+    top: 16px;
+    left: calc(50% - 30px);
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 35% 35%, #ff8a80, #d50000 70%);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .slushie .cherry::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 2px;
+    height: 10px;
+    background: #4caf50;
+    transform-origin: bottom;
+    transform: rotate(-15deg);
+  }
+
+  .slushie .berry {
+    position: absolute;
+    top: 20px;
+    left: calc(50% + 14px);
+    width: 14px;
+    height: 14px;
+  }
+
+  .slushie .berry::before,
+  .slushie .berry::after,
+  .slushie .berry > span {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: radial-gradient(circle at 30% 30%, #5e35b1, #1a237e 70%);
+    border-radius: 50%;
+  }
+
+  .slushie .berry::before { top: 0; left: 0; }
+  .slushie .berry::after { top: 0; left: 7px; }
+  .slushie .berry > span { top: 7px; left: 3px; }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+    50%      { transform: rotate(1.5deg) translateY(-6px); }
+  }
+
+  .slushie--red  { animation: wobble 5s ease-in-out infinite; }
+  .slushie--blue { animation: wobble 5s ease-in-out infinite 0.7s; }
+
+  @media (max-width: 600px) {
+    .hero-slushies { gap: 0.75rem; transform: scale(0.75); }
+  }
+
+  /* ---- HERO CTA ---- */
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: linear-gradient(180deg, #ffffff 0%, #e3f2fd 100%);
+    color: var(--ice-deep);
+    padding: 1.3rem 3rem;
+    margin-top: 2.2rem;
+    border: 2px solid rgba(255,255,255,0.95);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    animation: fadeUp 0.8s 0.3s ease both;
+    box-shadow:
+      0 0 0 1px rgba(13, 71, 161, 0.1),
+      0 10px 30px rgba(13, 71, 161, 0.35),
+      inset 0 -3px 0 rgba(13, 71, 161, 0.1);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 50px rgba(79, 195, 247, 0.7),
+      0 14px 36px rgba(13, 71, 161, 0.45);
+  }
+
+  .hero-meta {
+    margin-top: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  /* ---- EVENT CARD (moved up — this is the booth event) ---- */
+  .event {
+    padding: 5rem 2rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at top, rgba(79, 195, 247, 0.18), transparent 70%);
+    position: relative;
+  }
+
+  .event-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
+    border: 1px solid rgba(30, 136, 229, 0.25);
+    border-radius: 10px;
+    padding: 3rem 2rem;
+    box-shadow:
+      0 24px 70px rgba(13, 71, 161, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--slush-red) 0%, var(--ice-bright) 50%, var(--slush-blue) 100%);
+  }
+
+  /* Frosted "ice" corner accents on event card */
+  .event-card::after {
+    content: '';
+    position: absolute;
+    inset: 5px 0 auto 0;
+    height: 24px;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(255,255,255,0.7), transparent 25%),
+      radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.5), transparent 30%),
+      radial-gradient(ellipse at 70% 0%, rgba(255,255,255,0.6), transparent 25%),
+      radial-gradient(ellipse at 90% 0%, rgba(255,255,255,0.5), transparent 30%);
+    pointer-events: none;
+  }
+
+  .event-slushies {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3em;
+  }
+
+  .event-date {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+
+  .event-date .seven-eleven {
+    background: linear-gradient(180deg, #ff5252 0%, #c62828 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .event-time {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ice-deep);
+    margin-bottom: 1.2rem;
+  }
+
+  .event-location {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+    font-weight: 700;
+  }
+
+  .event-address-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+    transition: all 0.2s;
+    margin-bottom: 2rem;
+  }
+
+  .event-address-link:hover {
+    color: var(--ice-deep);
+    border-bottom-color: var(--ice-deep);
+  }
+
+  .event-perk {
+    margin: 1.2rem auto 1.8rem;
+    max-width: 500px;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(90deg, rgba(255, 224, 178, 0.35), rgba(255, 205, 210, 0.35));
+    border: 1px dashed rgba(229, 57, 53, 0.5);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--slush-red);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .event-perk strong {
+    display: block;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ---- WHY FREEZE? — reasons grid ---- */
+  .why {
+    padding: 5rem 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .why-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .why-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    margin-bottom: 1rem;
+  }
+
+  .why-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .why-title .underline {
+    background: linear-gradient(180deg, transparent 60%, rgba(79, 195, 247, 0.55) 60%);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(30, 136, 229, 0.2);
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+    text-align: left;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(13, 71, 161, 0.18);
+  }
+
+  .why-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--ice-bright), var(--ice-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 14px rgba(13, 71, 161, 0.3);
+  }
+
+  .why-card-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .why-card-body {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(13, 27, 61, 0.8);
+  }
+
+  /* ---- DEMAND ---- */
+  .demand {
+    padding-top: 6rem;
+  }
+
+  .demand::before {
+    content: '❅';
+    font-size: 16rem;
+    color: var(--ice-bright);
+    opacity: 0.08;
+    position: absolute;
+    top: 1rem;
+    right: -2rem;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .demand-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    position: relative;
+    z-index: 1;
+  }
+
+  .demand-text .highlight {
+    background: linear-gradient(180deg, transparent 60%, rgba(79, 195, 247, 0.5) 60%);
+    color: var(--ice-deep);
+  }
+
+  /* ---- DARIO QUOTES ---- */
+  .dario-words {
+    padding: 5rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dario-words::before,
+  .dario-words::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(30, 136, 229, 0.4), transparent);
+  }
+  .dario-words::before { top: 0; }
+  .dario-words::after { bottom: 0; }
+
+  .dario-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: rgba(13, 27, 61, 0.1);
+    margin-bottom: 0.25rem;
+    text-align: center;
+  }
+
+  .dario-role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .dario-quotes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-left: 3px solid var(--ice);
+    padding-left: 2rem;
+    margin-left: 1rem;
+  }
+
+  .dario-quote blockquote {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    line-height: 1.7;
+    color: rgba(13, 27, 61, 0.85);
+  }
+
+  /* ---- CONTEXT ---- */
+  .context p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: rgba(13, 27, 61, 0.85);
+  }
+
+  .context p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3.5rem;
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.15em;
+    margin-top: 0.1em;
+    color: var(--ice-deep);
+  }
+
+  .context strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .subtle-link {
+    color: var(--ice-deep);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(13, 71, 161, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .subtle-link:hover {
+    color: var(--ice);
+    border-bottom: 1px solid var(--ice);
+  }
+
+  /* ---- CTA ---- */
+  .cta-primary {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: linear-gradient(180deg, var(--ice) 0%, var(--ice-deep) 100%);
+    color: var(--white);
+    padding: 1.1rem 3rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 24px rgba(13, 71, 161, 0.35);
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 40px rgba(79, 195, 247, 0.6),
+      0 12px 30px rgba(13, 71, 161, 0.4);
+  }
+
+  .cta-secondary {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--ice-deep);
+    padding: 0.75rem 1.75rem;
+    border: 1px solid rgba(13, 71, 161, 0.3);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .cta-secondary:hover {
+    color: var(--white);
+    background: var(--ice-deep);
+    border-color: var(--ice-deep);
+  }
+
+  /* ---- SIGNUP ---- */
+  .signup {
+    padding: 4rem 2rem;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .signup-title {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .signup-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(13, 27, 61, 0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(30, 136, 229, 0.35);
+    border-radius: 4px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .signup-form input[type="email"]::placeholder {
+    color: rgba(13, 27, 61, 0.4);
+  }
+
+  .signup-form input[type="email"]:focus {
+    border-color: var(--ice);
+    box-shadow: 0 0 8px rgba(30, 136, 229, 0.25);
+  }
+
+  .signup-form button {
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--ice) 0%, var(--ice-deep) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+
+  .signup-form button:hover {
+    filter: brightness(1.1);
+  }
+
+  .signup-thanks {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ice-deep);
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .signup-form { flex-direction: column; }
+  }
+
+  /* ---- FAQ ---- */
+  .faq {
+    padding: 5rem 2rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(30, 136, 229, 0.25);
+    padding-bottom: 1.5rem;
+  }
+
+  .faq-item:last-of-type { border-bottom: none; }
+
+  .faq-item summary {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-item summary::-webkit-details-marker { display: none; }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+  }
+
+  .faq-item[open] summary::after { content: '−'; }
+
+  .faq-answer {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(13, 27, 61, 0.8);
+    margin-top: 1rem;
+  }
+
+  .faq-cta {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-cta-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ice-deep);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .faq-cta-content {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(13, 27, 61, 0.8);
+  }
+
+  /* ---- FLOATING CTA ---- */
+  .floating-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(30, 136, 229, 0.35);
+    padding: 0.75rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .floating-cta.visible { transform: translateY(0); }
+  .floating-cta.hide { transform: translateY(100%); }
+
+  .floating-cta-text {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  .floating-cta-btn {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: linear-gradient(180deg, var(--ice) 0%, var(--ice-deep) 100%);
+    color: var(--white);
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+
+  .floating-cta-btn:hover { filter: brightness(1.1); }
+
+  .kbd {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    background: rgba(30, 136, 229, 0.12);
+    color: var(--ice-deep);
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid rgba(30, 136, 229, 0.25);
+    margin-left: 0.25rem;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 600px) {
+    .kbd { display: none; }
+    .floating-cta-text { display: none; }
+  }
+
+  /* ---- VIDEO MODAL (scaffolded — fill in source/caption later) ---- */
+  .video-trigger {
+    color: var(--ice-deep);
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 1px dotted rgba(13, 71, 161, 0.5);
+    transition: all 0.2s ease;
+    display: inline-block;
+  }
+
+  .video-trigger:hover {
+    color: var(--ice);
+    border-bottom: 1px solid var(--ice);
+  }
+
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(10, 31, 68, 0.92);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .video-modal.active { opacity: 1; pointer-events: all; }
+
+  .video-container {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    max-width: 90vw;
+    max-height: 80vh;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .video-container video { display: block; max-width: 100%; max-height: 70vh; }
+
+  .close-video {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    background: none;
+    border: none;
+    color: var(--frost);
+    font-size: 1.5rem;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .close-video:hover { color: var(--ice-bright); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  footer a { color: var(--ice-deep); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---- PROTEST PLACARDS (hero atmosphere) ---- */
+  .placard {
+    position: absolute;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    background: #fff;
+    color: var(--ice-deep);
+    padding: 0.7rem 1rem;
+    border-radius: 4px;
+    box-shadow:
+      0 12px 28px rgba(10, 31, 68, 0.45),
+      0 2px 0 rgba(0, 0, 0, 0.1) inset;
+    border: 2px solid rgba(13, 71, 161, 0.15);
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    text-align: center;
+    pointer-events: none;
+    animation: sway 5s ease-in-out infinite;
+  }
+
+  .placard::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -64px;
+    width: 8px;
+    height: 64px;
+    background: linear-gradient(180deg, #a1887f, #6d4c41);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .placard--red { color: var(--slush-red-deep); }
+  .placard--blue { color: var(--ice-deep); background: #e3f2fd; }
+
+  .placard--left {
+    top: 18%;
+    left: 4%;
+    transform: rotate(-9deg);
+    font-size: 0.95rem;
+  }
+
+  .placard--right {
+    top: 22%;
+    right: 4%;
+    transform: rotate(7deg);
+    font-size: 0.95rem;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(var(--rot, -9deg)) translateY(0); }
+    50%      { transform: rotate(calc(var(--rot, -9deg) + 2deg)) translateY(-4px); }
+  }
+
+  .placard--left  { --rot: -9deg; }
+  .placard--right { --rot: 7deg; }
+
+  @media (max-width: 800px) {
+    .placard { display: none; }
+  }
+
+  /* ---- FLOATING ICE CUBES (decorative) ---- */
+  .floating-ice {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.45;
+    animation: bob 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow span, .floating-ice, .slushie--red, .slushie--blue { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 600px) {
+    .section, .dario-words, .context, .why { padding: 4rem 1.5rem; }
+    .event-card { padding: 2rem 1.25rem; }
+    .cta-primary { padding: 1rem 2rem; width: 100%; max-width: 320px; text-align: center; display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling snow -->
+<div class="snow" aria-hidden="true" id="snow"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="floating-ice" style="bottom: 22%; left: 12%; animation-delay: -3s; font-size: 1.5rem;" aria-hidden="true">❅</span>
+  <span class="floating-ice" style="bottom: 28%; right: 8%; animation-delay: -1.5s;" aria-hidden="true">🧊</span>
+
+  <div class="placard placard--blue placard--left" aria-hidden="true">
+    Freeze All<br>The GPUs
+  </div>
+  <div class="placard placard--red placard--right" aria-hidden="true">
+    Humans<br>First
+  </div>
+
+  <span class="hero-eyebrow"><span class="dot"></span> SF Protest · Saturday, July 11, 2026</span>
+
+  <div class="hero-title-wrap">
+    <h1 class="hero-title">
+      <span class="freeze">Freeze</span><br>AI Development
+    </h1>
+    <div class="icicles" aria-hidden="true">
+      <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+        <path d="M0,0 L1000,0 L1000,4 L975,18 L950,4 L920,22 L895,4 L865,26 L835,4 L805,14 L775,4 L745,20 L715,4 L685,18 L655,4 L625,24 L600,4 L570,14 L540,4 L510,22 L480,4 L450,18 L420,4 L390,24 L360,4 L330,16 L300,4 L270,20 L240,4 L210,14 L180,4 L150,22 L120,4 L90,18 L60,4 L30,16 L0,4 Z" fill="#ffffff" opacity="0.85"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="hero-tagline">
+    Before it <span class="kill">kills us all</span>.
+  </p>
+
+  <!-- Two slushies — cherry red & blue raspberry — the centerpiece -->
+  <div class="hero-slushies" aria-hidden="true">
+    <div class="slushie slushie--red">
+      <div class="cup"></div>
+      <div class="ice"></div>
+      <div class="straw"></div>
+      <div class="cherry"></div>
+    </div>
+    <div class="slushie slushie--blue">
+      <div class="cup"></div>
+      <div class="ice"></div>
+      <div class="straw"></div>
+      <div class="berry"><span></span></div>
+    </div>
+  </div>
+
+  <p class="hero-subtitle">
+    Free <span class="slushie">slushies</span> for everyone who shows up with a sign.<br>
+    Cherry red. Blue raspberry. One simple demand: <strong>Freeze All The GPUs</strong>.
+  </p>
+
+  <a href="https://luma.com/w1sko93e" target="_blank" rel="noopener" class="hero-cta">
+    ❄ &nbsp; Join the Protest · 7/11
+  </a>
+
+  <p class="hero-meta">Bring a sign · Get a slushie · 12 PM – 4 PM · 500 Howard St</p>
+</section>
+
+<!-- EVENT CARD — booth event details up front -->
+<section class="event reveal">
+  <div class="event-card">
+    <div class="event-slushies" aria-hidden="true">🧊 🍒 🧊 🫐 🧊</div>
+    <p class="label" style="text-align:center;">The Protest</p>
+    <p class="event-date">Saturday, July <span class="seven-eleven">11</span></p>
+    <p class="event-time">12:00 PM – 4:00 PM PT</p>
+    <p class="event-location">Downtown San Francisco</p>
+    <a class="event-address-link" href="https://maps.google.com/?q=500+Howard+St+San+Francisco+CA" target="_blank" rel="noopener">500 Howard Street →</a>
+
+    <div class="event-perk">
+      <strong>Free Slushies 🍧</strong>
+      One per person — just show up with a sign.<br>
+      Cherry & blue raspberry · Vegan & sugar-free options · While supplies last
+    </div>
+
+    <a href="https://luma.com/w1sko93e" target="_blank" rel="noopener" class="cta-primary">Join us on 7/11</a>
+  </div>
+</section>
+
+<!-- WHY FREEZE? -->
+<section class="why reveal">
+  <div class="why-header">
+    <p class="why-eyebrow">Why Freeze?</p>
+    <h2 class="why-title">
+      Slow down before <span class="underline">we lose what we can't get back</span>.
+    </h2>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon" aria-hidden="true">🧠</div>
+      <h3 class="why-card-title">Protect Human Creativity</h3>
+      <p class="why-card-body">Writing, music, art, code — the things humans make for each other are being flattened into training data. A freeze gives us time to draw the lines.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-card-icon" aria-hidden="true">💼</div>
+      <h3 class="why-card-title">Protect Human Jobs</h3>
+      <p class="why-card-body">Frontier AI is replacing entire professions before any of us got to vote on it. A freeze gives workers and policymakers time to catch up.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-card-icon" aria-hidden="true">⚖️</div>
+      <h3 class="why-card-title">Stop Automated Decisions</h3>
+      <p class="why-card-body">Hiring, lending, sentencing, healthcare — being decided by systems no one can audit. A freeze lets us demand accountability before it's everywhere.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-card-icon" aria-hidden="true">🌍</div>
+      <h3 class="why-card-title">Speak Up for Humanity</h3>
+      <p class="why-card-body">The people building this technology have told us, repeatedly, that it could kill us. The rest of us deserve a say in whether they keep going.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE DEMAND -->
+<section class="section demand reveal">
+  <p class="label">Our Single Demand</p>
+  <p class="demand-text">
+    <span class="highlight">Freeze</span> All The <span class="highlight">GPUs</span>.
+  </p>
+  <p style="font-family: var(--font-body); font-size: 1.1rem; line-height: 1.7; color: rgba(13, 27, 61, 0.8); margin-top: 1.5rem; position: relative; z-index: 1;">
+    No new frontier training runs. No more scaling toward systems no one can control. Stop the compute, stop the race.
+  </p>
+</section>
+
+<!-- DARIO'S OWN WORDS -->
+<section class="dario-words reveal">
+  <p class="dario-name">Dario Amodei</p>
+  <p class="dario-role">CEO of Anthropic</p>
+
+  <div class="dario-quotes-list">
+    <div class="dario-quote">
+      <blockquote><a href="https://youtu.be/NnVW9epLlTM?si=nH3Gc5cfv7dDNUqt&t=1377" target="_blank" rel="noopener" class="subtle-link">"I wish we had 5 to 10 years."</a></blockquote>
+    </div>
+    <div class="dario-quote">
+      <blockquote><a href="https://youtu.be/tjW_gms7CME?si=hsduHXd9Okujv7uE&t=1001" target="_blank" rel="noopener" class="subtle-link">"The thing that keeps me up at night is the incredible market race between top AI companies."</a></blockquote>
+    </div>
+    <div class="dario-quote">
+      <blockquote><a href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener" class="subtle-link">"This is the trap: AI is so powerful, such a glittering prize, that it is very difficult for human civilization to impose any restraints on it at all."</a></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section class="section context reveal">
+  <p>The architects of these systems <a href="https://www.safe.ai/statement-on-ai-risk" target="_blank" rel="noopener" class="subtle-link">know the race is reckless</a>. They've <a href="https://www.youtube.com/watch?v=dXhoTrU1Kkw" target="_blank" rel="noopener" class="subtle-link">warned</a> <a href="https://www.cnbc.com/2018/03/13/elon-musk-at-sxsw-a-i-is-more-dangerous-than-nuclear-weapons.html" target="_blank" rel="noopener" class="subtle-link">us</a> about the <a href="https://superintelligence-statement.org/" target="_blank" rel="noopener" class="subtle-link">existential risks</a> themselves, repeatedly. But each argues they can't slow down because they need to beat the others.</p>
+
+  <p>We're not asking anyone to stop alone. Just to say: <strong>if the others freeze, I will too.</strong></p>
+
+  <p>In February 2026, Anthropic <a href="https://www.lesswrong.com/posts/HzKuzrKfaDJvQqmjh/responsible-scaling-policy-v3" target="_blank" rel="noopener" class="subtle-link">dropped its commitment to pause development</a> if its own AI became too dangerous. Holden Karnofsky, former CEO of Open Philanthropy and now at Anthropic, admitted there was "enormous pressure" to downplay risks, because triggering a pause would hurt the company. Their solution? Remove the commitment entirely.</p>
+
+  <p>That's why we're setting up shop on July 11th — and why we're bringing slushies. A freeze is the simplest, most legible thing a CEO can commit to: <strong>if everyone stops, we stop</strong>. They claim they're building safely for the benefit of humanity. <strong>It's time they prove it.</strong></p>
+
+  <div style="text-align: center; margin-top: 2.5rem;">
+    <a href="https://luma.com/w1sko93e" target="_blank" rel="noopener" class="cta-primary">Join the Freeze</a>
+  </div>
+</section>
+
+<!-- MEDIA KIT (scaffold) — uncomment when photos are available
+<section class="media-kit reveal" style="padding: 5rem 2rem 3rem; max-width: 900px; margin: 0 auto; text-align: center;">
+  <p class="label" style="margin-bottom: 2rem;">From the Streets</p>
+  <div class="carousel" id="media-carousel" style="position: relative; overflow: hidden; border: 1px solid rgba(30, 136, 229, 0.3); background: rgba(13, 71, 161, 0.05); border-radius: 8px;">
+    <div class="carousel-track" id="carousel-track" style="display: flex; transition: transform 0.4s ease;">
+      <div class="carousel-slide" style="min-width: 100%;"><img src="media-kit/freeze-1.jpg" alt="" loading="lazy" style="width: 100%; height: 520px; object-fit: contain;"></div>
+    </div>
+  </div>
+</section>
+-->
+
+<!-- FAQ -->
+<section class="faq reveal">
+  <details class="faq-item">
+    <summary>Are you against these companies or AI?</summary>
+    <div class="faq-answer">
+      No. We are not protesting the technology; we are protesting the <strong>reckless race</strong> to build it. We are here to give AI lab CEOs the public mandate they need to freeze development and start coordinating.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Why "freeze" instead of "pause" or "stop"?</summary>
+    <div class="faq-answer">
+      A freeze is conditional, mutual, and reversible — <strong>if the others freeze, we freeze too</strong>. It's the smallest commitment that creates the conditions for international coordination. (And yes, the slushies are on theme.)
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Is this protest nonviolent?</summary>
+    <div class="faq-answer">
+      Yes. This is a peaceful gathering of concerned citizens, families, workers, and researchers. We are not here to disrupt, and we welcome employees of these companies to join us — they get a slushie too.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>What about China?</summary>
+    <div class="faq-answer">
+      China would also need to freeze. Any agreement only works if it includes all major AI labs globally. The MIRI Technical Governance Team published a <a href="https://techgov.intelligence.org/research/an-international-agreement-to-prevent-the-premature-creation-of-artificial-superintelligence" target="_blank" rel="noopener" class="subtle-link">detailed proposal</a> for an international agreement centered on a coalition led by the US and China, with verification mechanisms including AI chip tracking. Public commitments from Western lab CEOs are a first step toward the kind of international coordination that makes this possible.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>What would a freeze look like in practice?</summary>
+    <div class="faq-answer">
+      No new training runs of larger or more general frontier models. The teams currently working on improving the capabilities of these models would move to narrow AI applications or alignment research instead. Current models stay available. For a detailed technical proposal, see <a href="https://arxiv.org/abs/2511.10783" target="_blank" rel="noopener" class="subtle-link">MIRI's international agreement paper</a>, which operationalizes limits through compute thresholds (FLOP caps) and restricts research that advances toward superintelligence while preserving access to current AI.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Are the slushies really free?</summary>
+    <div class="faq-answer">
+      Yes — one slushie per person. Just show up with a sign. Cherry and blue raspberry. Vegan and sugar-free options available. While supplies last. Get there early; we are not running a chain of convenience stores.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>What kind of sign?</summary>
+    <div class="faq-answer">
+      Anything that gets the point across. "Freeze All The GPUs," "Slow Down AI," "Humans First" — bring your own. Cardboard, paper, poster board, whatever. The sign is the ticket.
+    </div>
+  </details>
+
+  <div class="faq-cta">
+    <div class="faq-cta-label">Have questions?</div>
+    <div class="faq-cta-content">
+      Reach us at <a href="mailto:contact@freeze-ai.help" class="subtle-link">contact@freeze-ai.help</a>
+    </div>
+  </div>
+  <div class="faq-cta">
+    <div class="faq-cta-label">Want to help organize?</div>
+    <div class="faq-cta-content">
+      Join our <a href="https://signal.group/#CjQKII4dmeVPfVysu6RZHew2_kFUI3z-8PSzxqifwXWcvX9lEhBCkMW6DhOacl6zvfQAeboD" target="_blank" rel="noopener" class="subtle-link">Signal group</a>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL SIGNUP -->
+<section class="signup reveal">
+  <div class="signup-title">Stay Frosty</div>
+  <p class="signup-subtitle">Get updates on the movement to freeze AI development.</p>
+  <form class="signup-form" id="signup-form" action="https://formspree.io/f/mojkrzja" method="POST">
+    <input type="email" name="email" placeholder="Your email" required>
+    <button type="submit">Sign up</button>
+  </form>
+  <p class="signup-thanks" id="signup-thanks">Thanks — we'll be in touch. ❄</p>
+</section>
+
+<!-- VIDEO MODAL (scaffold — fill in source/caption later) -->
+<div class="video-modal" id="video-modal">
+  <div class="video-container">
+    <video id="freeze-video" controls playsinline preload="none">
+      <source data-src="" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <button class="close-video" id="close-video">CLOSE ×</button>
+  </div>
+</div>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta" id="floating-cta">
+  <span class="floating-cta-text">Free slushies on 7/11 <kbd class="kbd">R</kbd></span>
+  <a href="https://luma.com/w1sko93e" target="_blank" rel="noopener" class="floating-cta-btn">Join</a>
+</div>
+
+<footer>
+  freeze-ai.help · A campaign to freeze frontier AI development
+</footer>
+
+<script>
+  // Generate falling snowflakes
+  (function() {
+    const snowEl = document.getElementById('snow');
+    if (!snowEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const flakes = ['❄', '❅', '❆', '✻', '✼', '·'];
+    const count = window.innerWidth < 600 ? 24 : 50;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      const duration = 8 + Math.random() * 14;
+      const delay = -Math.random() * duration;
+      const size = 0.6 + Math.random() * 1.4;
+      const left = Math.random() * 100;
+      const drift = (Math.random() - 0.5) * 200;
+      s.style.left = left + 'vw';
+      s.style.fontSize = size + 'rem';
+      s.style.animationDuration = duration + 's';
+      s.style.animationDelay = delay + 's';
+      s.style.opacity = (0.3 + Math.random() * 0.7).toFixed(2);
+      s.style.setProperty('--drift', drift + 'px');
+      snowEl.appendChild(s);
+    }
+  })();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Floating CTA: show after hero, hide near event
+  const floatingCta = document.getElementById('floating-cta');
+  const heroSection = document.querySelector('.hero');
+  const eventSection = document.querySelector('.event');
+
+  const floatObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.target === heroSection) {
+        if (!entry.isIntersecting) {
+          floatingCta.classList.add('visible');
+          floatingCta.classList.remove('hide');
+        } else {
+          floatingCta.classList.remove('visible');
+        }
+      }
+      if (entry.target === eventSection) {
+        if (entry.isIntersecting) floatingCta.classList.add('hide');
+        else floatingCta.classList.remove('hide');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  floatObserver.observe(heroSection);
+  floatObserver.observe(eventSection);
+
+  // Press R to register
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'r' || e.key === 'R') {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      window.open('https://luma.com/w1sko93e', '_blank', 'noopener');
+    }
+    if (e.key === 'Escape') closeVideoModal();
+  });
+
+  // Video modal logic (used by .video-trigger spans once added to the page)
+  const videoModal = document.getElementById('video-modal');
+  const freezeVideo = document.getElementById('freeze-video');
+  const closeVideo = document.getElementById('close-video');
+
+  function openVideoModal() {
+    const source = freezeVideo.querySelector('source');
+    if (source.dataset.src) {
+      source.src = source.dataset.src;
+      freezeVideo.load();
+    }
+    videoModal.classList.add('active');
+    freezeVideo.play().catch(() => {});
+  }
+
+  function closeVideoModal() {
+    videoModal.classList.remove('active');
+    freezeVideo.pause();
+    freezeVideo.currentTime = 0;
+  }
+
+  document.querySelectorAll('.video-trigger').forEach(el => el.addEventListener('click', openVideoModal));
+  if (closeVideo) closeVideo.addEventListener('click', closeVideoModal);
+  if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+
+  // Email signup form
+  const signupForm = document.getElementById('signup-form');
+  const signupThanks = document.getElementById('signup-thanks');
+  signupForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetch(signupForm.action, {
+      method: 'POST',
+      body: new FormData(signupForm),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      if (response.ok) {
+        signupForm.style.display = 'none';
+        signupThanks.style.display = 'block';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
